@@ -15,7 +15,7 @@ if 'additional_files' not in st.session_state:
 
 # Sidebar untuk informasi dan pengaturan
 with st.sidebar:
-    st.image("Logo App.png", use_container_width=True)
+    st.image("E:\RINO\WEB APP\cr_filling\Logo App.png", use_container_width=True)
     st.title("ℹ️ Informasi Aplikasi")
     st.info("""
     **Automated CR Filling App v2.5**
@@ -164,7 +164,7 @@ tab1, tab2, tab3 = st.tabs(["📑 Template File", "📄 Input Utama", "⚠️ Va
 with tab1:
     if template_file:
         try:
-            template_df = pd.read_excel(template_file, sheet_name=0, header=1)
+            template_df = pd.read_excel(template_file, sheet_name=0, header=0)
             
             col_info1, col_info2, col_info3 = st.columns(3)
             with col_info1:
@@ -186,7 +186,7 @@ with tab1:
 with tab2:
     if input_file:
         try:
-            input_data_df = pd.read_excel(input_file, sheet_name=0, header=1)
+            input_data_df = pd.read_excel(input_file, sheet_name=0, header=0)
             
             col_info1, col_info2, col_info3 = st.columns(3)
             with col_info1:
@@ -314,7 +314,7 @@ if st.button("🚀 Proses Semua Tanggal", type="primary", use_container_width=Tr
             # Tentukan file input yang akan digunakan
             if date in st.session_state.additional_files:
                 current_input_file = st.session_state.additional_files[date]
-                current_input_df = pd.read_excel(current_input_file, sheet_name=0, header=1)
+                current_input_df = pd.read_excel(current_input_file, sheet_name=0, header=0)
             else:
                 current_input_df = input_data_df
             
@@ -376,13 +376,13 @@ if st.button("🚀 Proses Semua Tanggal", type="primary", use_container_width=Tr
         ws = wb.active
         ws.title = "Sheet1"
         
-        # Header
-        ws.append(["OPS - REPORT"])
-        if apply_formatting:
-            header_cell = ws['A1']
-            header_cell.font = Font(bold=True, size=14, color="FFFFFF")
-            header_cell.fill = PatternFill(start_color="366092", end_color="366092", fill_type="solid")
-            header_cell.alignment = Alignment(horizontal="center", vertical="center")
+        # # Header
+        # ws.append(["OPS - REPORT"])
+        # if apply_formatting:
+        #     header_cell = ws['A1']
+        #     header_cell.font = Font(bold=True, size=14, color="FFFFFF")
+        #     header_cell.fill = PatternFill(start_color="366092", end_color="366092", fill_type="solid")
+        #     header_cell.alignment = Alignment(horizontal="center", vertical="center")
         
         # Data
         for r_idx, r in enumerate(dataframe_to_rows(template_df, index=False, header=True)):
